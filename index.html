@@ -342,6 +342,27 @@
     </div>
   </footer>
 
+  <!-- ==================== POPUP PREVIEW GAMBAR & NARASI PRODUK ==================== -->
+  <div id="imagePreviewModal" class="image-preview-modal" onclick="tutupPreviewGambar(event)" aria-hidden="true">
+    <div class="image-preview-content" onclick="event.stopPropagation()">
+      <button type="button" class="image-preview-close" onclick="tutupPreviewGambar()" aria-label="Tutup pratinjau gambar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="previewModalImg" src="" alt="" class="image-preview-full-img">
+      <div id="previewModalNarasi" class="image-preview-narasi">
+        <div class="image-preview-header">
+          <h3 id="previewModalTitle" class="image-preview-title"></h3>
+          <span id="previewModalPrice" class="image-preview-price"></span>
+        </div>
+        <div id="previewModalMeta" class="image-preview-meta"></div>
+        <p id="previewModalDesc" class="image-preview-desc"></p>
+        <button type="button" id="previewModalOrderBtn" class="image-preview-order-btn">
+          Pesan Produk Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
