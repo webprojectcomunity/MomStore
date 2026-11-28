@@ -3,155 +3,344 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOM FROZZEN - Katalog & Pemesanan Makanan</title>
+  <title>MOM FROZZEN - Lezat, Praktis, &amp; Sehat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ================= HEADER & HERO BANNER ================= -->
-  <header class="site-header">
-    <!-- Top Navbar -->
-    <nav class="navbar">
-      <div class="nav-container">
-        <a href="#" class="brand-logo" onclick="bukaKatalog(); return false;">
-          <div class="mini-mascot">👩‍🍳</div>
-          <div class="logo-text">
-            <span class="mom">MOM</span>
-            <span class="frozzen">FROZZEN ❄️</span>
-            <span class="sub">FROZEN FOOD</span>
+  <!-- ==================== 1. HEADER / NAVBAR ==================== -->
+  <header class="sticky-header">
+    <div class="nav-wrapper">
+      <div class="nav-bar-inner">
+
+        <!-- Kiri: Logo Kecil MOM FROZZEN -->
+        <a href="#home" onclick="bukaKatalog()" class="brand-link">
+          <div class="brand-badge-icon">
+            <svg class="mascot-mini" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M30 48C22 48 18 62 24 72C28 78 36 78 36 78H84C84 78 92 78 96 72C102 62 98 48 90 48C90 25 76 14 60 14C44 14 30 25 30 48Z" fill="#183854"/>
+              <path d="M26 108C26 88 40 78 60 78C80 78 94 88 94 108H26Z" fill="#E96D5E"/>
+              <path d="M38 80H82L86 108H34L38 80Z" fill="#36A9C2"/>
+              <path d="M40 44C40 31 49 23 60 23C71 23 80 31 80 44V52C80 64 71 73 60 73C49 73 40 64 40 52V44Z" fill="#FDD5B8"/>
+              <path d="M39 45C40 30 52 22 62 22C72 22 81 30 81 45C75 36 68 33 60 36C52 33 45 36 39 45Z" fill="#183854"/>
+              <path d="M48 48C49.5 46 52.5 46 54 48" stroke="#183854" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M66 48C67.5 46 70.5 46 72 48" stroke="#183854" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="46" cy="54" r="3" fill="#F4978E" opacity="0.7"/>
+              <circle cx="74" cy="54" r="3" fill="#F4978E" opacity="0.7"/>
+              <path d="M54 57C56.5 61 63.5 61 66 57" stroke="#183854" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M36 86H84C84 101 73 110 60 110C47 110 36 101 36 86Z" fill="#248A9C" stroke="#183854" stroke-width="2.5"/>
+              <circle cx="48" cy="83" r="6" fill="#F39C38"/>
+              <circle cx="60" cy="81" r="7" fill="#E96D5E"/>
+              <circle cx="72" cy="83" r="6" fill="#6BCB77"/>
+            </svg>
+          </div>
+          <div class="brand-name-stack">
+            <span class="brand-mom-sm">MOM</span>
+            <span class="brand-frozzen-sm">FROZZEN</span>
           </div>
         </a>
 
-        <ul class="nav-links">
-          <li><a href="#" class="active" onclick="bukaKatalog(); return false;">HOME</a></li>
-          <li><a href="#katalog-section" onclick="bukaKatalog()">PRODUK</a></li>
-          <li><a href="#katalog-section">RESEP</a></li>
-          <li><a href="#katalog-section">TESTIMONI</a></li>
-          <li><a href="#katalog-section">TENTANG KAMI</a></li>
-          <li><a href="#katalog-section">KONTAK</a></li>
-        </ul>
+        <!-- Tengah: Navigasi Desktop -->
+        <nav class="desktop-nav">
+          <a href="#home" onclick="bukaKatalog()" class="active">HOME</a>
+          <a href="#katalog-section" onclick="bukaKatalog()">PRODUK</a>
+          <a href="#resep">RESEP</a>
+          <a href="#testimoni">TESTIMONI</a>
+          <a href="#tentang-kami">TENTANG KAMI</a>
+          <a href="#kontak">KONTAK</a>
+        </nav>
 
-        <div class="nav-actions">
-          <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Cari menu..." onkeyup="filterProduk()">
-            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+        <!-- Kanan: Search Input & Tombol WhatsApp Hubungi -->
+        <div class="nav-right-group">
+          <div class="desktop-search-wrap">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="CARI"
+              aria-label="Cari produk"
+              onkeyup="filterProduk()"
+              class="desktop-search-input"
+            >
+            <button type="button" onclick="scrollToProducts()" class="search-submit-btn" aria-label="Cari">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
           </div>
-          <button type="button" class="wa-header-btn" onclick="hubungiAdminWA()" title="Hubungi Admin via WhatsApp">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-              <path d="M12.031 2c-5.516 0-9.969 4.374-9.969 9.771 0 1.725.456 3.409 1.322 4.892L2 22l5.502-1.416c1.434.777 3.047 1.187 4.529 1.187 5.515 0 9.969-4.374 9.969-9.771S17.546 2 12.031 2zm5.822 13.867c-.244.675-1.416 1.292-1.95 1.37-.501.074-1.135.105-1.832-.116-.422-.134-.964-.312-1.658-.608-2.917-1.236-4.822-4.122-4.968-4.313-.146-.191-1.187-1.549-1.187-2.955 0-1.406.751-2.098 1.018-2.385.267-.287.584-.359.778-.359.194 0 .389.002.559.01.18.008.421-.067.659.493.244.575.833 1.994.906 2.138.073.144.122.311.024.502-.097.191-.146.311-.292.478-.146.167-.307.373-.438.501-.146.143-.298.299-.128.586.17.287.756 1.224 1.623 1.981 1.115.974 2.055 1.276 2.347 1.42.292.143.462.12.632-.072.17-.191.729-.832.923-1.119.194-.287.389-.239.656-.143.268.096 1.698.786 1.989.929.292.143.486.215.559.335.073.12.073.694-.171 1.369z"/>
-            </svg>
-            <span id="cartCount">Hubungi</span>
+
+          <button
+            id="cartCount"
+            type="button"
+            onclick="hubungiAdminWA()"
+            class="wa-nav-btn"
+          >
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Hubungi</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" class="mobile-menu-toggle" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
           </button>
         </div>
+
       </div>
-    </nav>
+    </div>
 
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-      <div class="hero-bg-overlay"></div>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="mobile-menu-panel hidden">
+      <div class="mobile-search-wrap">
+        <input
+          type="text"
+          id="mobileSearchInput"
+          placeholder="CARI PRODUK..."
+          onkeyup="filterProdukMobile()"
+          class="mobile-search-input"
+        >
+        <i class="fa-solid fa-magnifying-glass mobile-search-icon"></i>
+      </div>
+      <nav class="mobile-nav-list">
+        <a href="#home" onclick="bukaKatalog()" class="active">HOME</a>
+        <a href="#katalog-section" onclick="bukaKatalog()">PRODUK</a>
+        <a href="#resep">RESEP</a>
+        <a href="#testimoni">TESTIMONI</a>
+        <a href="#tentang-kami">TENTANG KAMI</a>
+        <a href="#kontak">KONTAK</a>
+      </nav>
+    </div>
+  </header>
 
-      <div class="hero-container">
-        <!-- Kolom Kiri: Maskot, Logo Utama & Tagline -->
+  <!-- ==================== 2. HERO SECTION + SLIDER FADE IN WHITE ==================== -->
+  <section id="home" class="hero-section kitchen-pattern">
+    <div class="hero-kitchen-bg" aria-hidden="true">
+      <img
+        src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=80"
+        alt=""
+        onerror="this.style.display='none'"
+      >
+      <div class="hero-kitchen-gradient"></div>
+    </div>
+
+    <div class="section-container hero-inner">
+      <div class="hero-grid">
+
+        <!-- Kolom Kiri: Logo Utama Besar + Headline + CTA -->
         <div class="hero-left">
-          <div class="hero-logo-group">
-            <svg class="hero-mascot-svg" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg">
-              <path d="M38 68 C25 85, 32 120, 48 125 L112 125 C128 120, 135 85, 122 68 Z" fill="#23374d"/>
-              <circle cx="80" cy="24" r="20" fill="#23374d"/>
-              <path d="M62 28 Q80 20 98 28" stroke="#f06292" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <circle cx="80" cy="60" r="30" fill="#fdd5b8" stroke="#23374d" stroke-width="3.5"/>
-              <path d="M50 56 C52 32, 108 32, 110 56 C98 44, 86 44, 80 52 C74 44, 62 44, 50 56 Z" fill="#23374d"/>
-              <path d="M64 58 Q69 52 74 58" stroke="#23374d" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M86 58 Q91 52 96 58" stroke="#23374d" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="62" cy="66" r="4.5" fill="#f48fb1" opacity="0.7"/>
-              <circle cx="98" cy="66" r="4.5" fill="#f48fb1" opacity="0.7"/>
-              <path d="M73 68 Q80 76 87 68 Z" fill="#e57373" stroke="#23374d" stroke-width="2"/>
-              <path d="M40 145 C40 105, 55 92, 80 92 C105 92, 120 105, 120 145 Z" fill="#f06292" stroke="#23374d" stroke-width="3.5"/>
-              <path d="M54 96 L106 96 L112 145 L48 145 Z" fill="#4aa3ba" stroke="#23374d" stroke-width="3.5"/>
-              <path d="M52 126 C52 148, 108 148, 108 126 Z" fill="#ffffff" stroke="#23374d" stroke-width="3.5"/>
-              <path d="M55 126 C62 114, 98 114, 105 126 Z" fill="#f2994a" stroke="#23374d" stroke-width="2.5"/>
-              <circle cx="72" cy="120" r="5" fill="#66bb6a"/>
-              <circle cx="88" cy="121" r="5" fill="#ef5350"/>
-            </svg>
+          <div class="hero-brand-row">
+            <div class="hero-mascot-box">
+              <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="90" cy="92" r="78" fill="#FFFDF9" opacity="0.65"/>
+                <path d="M44 74C30 74 24 94 34 110C40 120 52 120 52 120H128C128 120 140 120 146 110C156 94 150 74 136 74C136 38 116 20 90 20C64 20 44 38 44 74Z" fill="#183854" stroke="#10263B" stroke-width="3"/>
+                <circle cx="42" cy="88" r="14" fill="#183854"/>
+                <circle cx="138" cy="88" r="14" fill="#183854"/>
+                <path d="M36 164C36 134 58 118 90 118C122 118 144 134 144 164H36Z" fill="#E96D5E" stroke="#183854" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M56 122H124L130 164H50L56 122Z" fill="#38A3B8" stroke="#183854" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M64 118V126M116 118V126" stroke="#F39C38" stroke-width="5" stroke-linecap="round"/>
+                <rect x="81" y="104" width="18" height="18" rx="6" fill="#F8C29B" stroke="#183854" stroke-width="3"/>
+                <path d="M58 66C58 46 72 34 90 34C108 34 122 46 122 66V78C122 97 108 110 90 110C72 110 58 97 58 78V66Z" fill="#FDD5B8" stroke="#183854" stroke-width="3.5"/>
+                <path d="M57 68C58 44 76 32 92 32C108 32 123 44 123 68C114 54 103 49 90 54C77 49 66 54 57 68Z" fill="#183854"/>
+                <path d="M70 64C73 61 78 61 81 64" stroke="#183854" stroke-width="3" stroke-linecap="round"/>
+                <path d="M99 64C102 61 107 61 110 64" stroke="#183854" stroke-width="3" stroke-linecap="round"/>
+                <path d="M71 73C73.5 69.5 78.5 69.5 81 73" stroke="#183854" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M99 73C101.5 69.5 106.5 69.5 109 73" stroke="#183854" stroke-width="3.5" stroke-linecap="round"/>
+                <ellipse cx="69" cy="82" rx="5.5" ry="3.5" fill="#F4978E" opacity="0.75"/>
+                <ellipse cx="111" cy="82" rx="5.5" ry="3.5" fill="#F4978E" opacity="0.75"/>
+                <path d="M88 79C89 81 91 81 92 79" stroke="#D98A6C" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M80 87C84 94 96 94 100 87" stroke="#183854" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="52" cy="142" r="9" fill="#FDD5B8" stroke="#183854" stroke-width="3"/>
+                <circle cx="128" cy="142" r="9" fill="#FDD5B8" stroke="#183854" stroke-width="3"/>
+                <circle cx="72" cy="128" r="10" fill="#F39C38" stroke="#183854" stroke-width="2.5"/>
+                <circle cx="90" cy="124" r="12" fill="#E96D5E" stroke="#183854" stroke-width="2.5"/>
+                <circle cx="108" cy="128" r="10" fill="#6BCB77" stroke="#183854" stroke-width="2.5"/>
+                <path d="M64 132Q90 122 116 132" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M54 132H126C126 154 110 168 90 168C70 168 54 154 54 132Z" fill="#248A9C" stroke="#183854" stroke-width="3.5" stroke-linejoin="round"/>
+                <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="90" y1="141" x2="90" y2="159"/>
+                  <line x1="81" y1="150" x2="99" y2="150"/>
+                  <line x1="83.5" y1="143.5" x2="96.5" y2="156.5"/>
+                  <line x1="96.5" y1="143.5" x2="83.5" y2="156.5"/>
+                </g>
+              </svg>
+            </div>
 
-            <div class="hero-brand-titles">
-              <div class="title-mom">MOM</div>
-              <div class="title-frozzen">
-                FROZZEN
-                <span class="snowflake-icon">❄️</span>
+            <div class="hero-title-stack">
+              <span class="hero-mom">MOM</span>
+              <div class="hero-frozzen-row">
+                <span class="hero-frozzen">FROZZEN</span>
+                <svg class="hero-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="2" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                  <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+                </svg>
               </div>
-              <div class="title-sub">FROZEN FOOD</div>
+              <span class="hero-sub">FROZEN FOOD</span>
             </div>
           </div>
 
-          <h1>LEZAT, PRAKTIS, &amp; SEHAT</h1>
-          <p>Solusi Makanan Beku Berkualitas untuk Keluarga</p>
-          <a href="#katalog-section" class="btn-hero" onclick="bukaKatalog()">Pesan Sekarang</a>
-        </div>
+          <h1 class="hero-headline">LEZAT, PRAKTIS, &amp; SEHAT</h1>
+          <p class="hero-desc">Solusi Makanan Beku Berkualitas untuk Keluarga</p>
 
-        <!-- Kolom Kanan: Slider Gambar Produk Google Drive (Fade-In White) -->
-        <div class="hero-right">
-          <div class="hero-slider-stage">
-            <div id="whiteFadeOverlay" class="white-fade-overlay"></div>
-            <div id="heroProductCards" class="hero-cards-track"></div>
-            <div id="sliderDots" class="slider-dots"></div>
+          <div class="hero-cta-row">
+            <a href="#katalog-section" onclick="bukaKatalog()" class="hero-cta-btn">Pesan Sekarang</a>
           </div>
         </div>
+
+        <!-- Kolom Kanan: Slider Produk dari Google Drive dengan Efek Fade-In White -->
+        <div class="hero-right">
+          <div class="hero-slider-box">
+            <div class="hero-slider-stage">
+              <div id="whiteFadeOverlay" class="white-fade-overlay"></div>
+              <div id="heroProductCards" class="hero-cards-grid"></div>
+              <div id="sliderDots" class="slider-dots"></div>
+            </div>
+
+            <div class="wooden-table-bar">
+              <span>Klik menu di atas untuk langsung mengisi form pemesanan</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <div class="hero-bottom-bar"></div>
-  </header>
-
-  <!-- ================= KONTEN UTAMA ================= -->
-  <div class="container" id="katalog-section">
-
-    <!-- ================= HALAMAN 1: KATALOG MENU ================= -->
-    <div id="page-katalog" class="page active">
-      <h2>Katalog Menu Makanan</h2>
-      <div id="loading">Memuat produk...</div>
-      <div id="productGrid" class="product-grid"></div>
+    <div class="hero-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,45 C320,95 480,10 820,55 C1020,80 1120,45 1200,35 L1200,120 L0,120 Z" fill="#f39c38"></path>
+        <path d="M0,75 C360,115 640,45 1200,85 L1200,120 L0,120 Z" fill="#ffffff"></path>
+      </svg>
     </div>
+  </section>
 
-    <!-- ================= HALAMAN 2: FORM PEMESANAN ================= -->
-    <div id="page-pemesanan" class="page">
-      <h2>Form Pemesanan</h2>
+  <!-- ==================== 3. KATALOG & FORM PEMESANAN ==================== -->
+  <section id="katalog-section" class="katalog-section">
+    <div class="section-container">
 
-      <!-- Ringkasan Produk Yang Dipilih -->
-      <div id="selectedProductBox" class="selected-product-box"></div>
-
-      <form id="orderForm">
-        <div class="form-group">
-          <label for="jumlah">Jumlah / Qty:</label>
-          <input type="number" id="jumlah" min="1" value="1" required>
+      <!-- HALAMAN 1: KATALOG MENU -->
+      <div id="page-katalog" class="page active">
+        <div class="section-heading">
+          <span class="pill-badge">Menu Pilihan Keluarga</span>
+          <h2>Katalog Menu Makanan</h2>
+          <p>Pilih menu favorit Anda lalu lengkapi data pengiriman untuk memesan via WhatsApp.</p>
         </div>
 
-        <div class="form-group">
-          <label for="nama">Nama Lengkap:</label>
-          <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+        <div id="loading" class="loading-text">
+          Memuat produk...
         </div>
 
-        <div class="form-group">
-          <label for="alamat">Alamat Lengkap Pengiriman:</label>
-          <textarea id="alamat" rows="3" placeholder="Jalan, No. Rumah, Kecamatan, Kota" required></textarea>
-        </div>
+        <div id="productGrid" class="product-grid"></div>
+      </div>
 
-        <div class="form-group">
-          <label for="catatan">Catatan Tambahan (Opsional):</label>
-          <input type="text" id="catatan" placeholder="Contoh: Pedas sedang / Titip di satpam">
-        </div>
+      <!-- HALAMAN 2: FORM PEMESANAN -->
+      <div id="page-pemesanan" class="page">
+        <div class="order-card-box">
+          <h2 class="order-title">Form Pemesanan</h2>
 
-        <button type="button" class="btn-wa" onclick="kirimKeWA()">Pesan via WhatsApp</button>
-        <button type="button" class="btn-back" onclick="bukaKatalog()">← Kembali Pilih Menu Lain</button>
-      </form>
+          <div id="selectedProductBox" class="selected-product-box"></div>
+
+          <form id="orderForm" class="order-form">
+            <div class="form-field">
+              <label for="jumlah">Jumlah / Qty:</label>
+              <input type="number" id="jumlah" min="1" value="1" required>
+            </div>
+
+            <div class="form-field">
+              <label for="nama">Nama Lengkap:</label>
+              <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+            </div>
+
+            <div class="form-field">
+              <label for="alamat">Alamat Lengkap Pengiriman:</label>
+              <textarea id="alamat" rows="3" placeholder="Jalan, No. Rumah, Kecamatan, Kota" required></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="catatan">Catatan Tambahan (Opsional):</label>
+              <input type="text" id="catatan" placeholder="Contoh: Pedas sedang / Titip di satpam">
+            </div>
+
+            <button type="button" onclick="kirimKeWA()" class="btn-submit-wa">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>Pesan via WhatsApp</span>
+            </button>
+
+            <button type="button" onclick="bukaKatalog()" class="btn-back-katalog">
+              ← Kembali Pilih Menu Lain
+            </button>
+          </form>
+        </div>
+      </div>
+
     </div>
+  </section>
 
-  </div>
+  <!-- ==================== KEUNGGULAN / RESEP / TESTIMONI ==================== -->
+  <section id="resep" class="features-section">
+    <div class="section-container">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-teal"><i class="fa-solid fa-fire-burner"></i></div>
+          <h3>Siap Saji Praktis</h3>
+          <p>Mudah dipanaskan kapan saja untuk menemani santapan keluarga di rumah.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon icon-orange"><i class="fa-solid fa-snowflake"></i></div>
+          <h3>Kualitas Terjaga</h3>
+          <p>Diolah dengan bahan pilihan dan bumbu rempah khas yang lezat.</p>
+        </div>
+        <div id="testimoni" class="feature-card">
+          <div class="feature-icon icon-green"><i class="fa-solid fa-heart"></i></div>
+          <h3>Pemesanan Mudah</h3>
+          <p>Langsung terhubung ke WhatsApp admin untuk konfirmasi pesanan cepat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. FOOTER (3 KOLOM) ==================== -->
+  <footer id="tentang-kami" class="site-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+
+        <div class="footer-col-about">
+          <h3>About Us</h3>
+          <p>
+            <strong>Mom Frozzen</strong> menghadirkan aneka hidangan lezat dan praktis untuk keluarga. Kami mengutamakan cita rasa, kebersihan, dan kemudahan pemesanan langsung ke layanan WhatsApp kami.
+          </p>
+        </div>
+
+        <div id="kontak" class="footer-col">
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li><a href="#tentang-kami">About Us</a></li>
+            <li>
+              <button type="button" onclick="hubungiAdminWA()" class="footer-wa-link">
+                <span>Contact Us</span>
+                <span class="wa-pill">WA</span>
+              </button>
+            </li>
+            <li><a href="#social">Social Media</a></li>
+          </ul>
+        </div>
+
+        <div id="social" class="footer-col">
+          <h3>Social Us</h3>
+          <div class="social-row">
+            <a href="#social" aria-label="Facebook Mom Frozzen" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#social" aria-label="Instagram Mom Frozzen" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#social" aria-label="Twitter Mom Frozzen" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#social" aria-label="YouTube Mom Frozzen" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 MOM FROZZEN. Hak Cipta Dilindungi.</p>
+        <p>Lezat, Praktis, &amp; Sehat untuk Keluarga.</p>
+      </div>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>
