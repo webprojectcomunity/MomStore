@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MOM FROZZEN - Frozen Food Berkualitas</title>
+  <title>MOM FROZZEN - Katalog & Pemesanan Makanan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -36,17 +36,17 @@
 
         <div class="nav-actions">
           <div class="search-box">
-            <input type="text" id="searchInput" placeholder="CARI" onkeyup="filterProduk()">
-            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+            <input type="text" id="searchInput" placeholder="Cari menu..." onkeyup="filterProduk()">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </div>
-          <button class="cart-btn" onclick="bukaKatalog()">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-              <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          <button type="button" class="wa-header-btn" onclick="hubungiAdminWA()" title="Hubungi Admin via WhatsApp">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.374-9.969 9.771 0 1.725.456 3.409 1.322 4.892L2 22l5.502-1.416c1.434.777 3.047 1.187 4.529 1.187 5.515 0 9.969-4.374 9.969-9.771S17.546 2 12.031 2zm5.822 13.867c-.244.675-1.416 1.292-1.95 1.37-.501.074-1.135.105-1.832-.116-.422-.134-.964-.312-1.658-.608-2.917-1.236-4.822-4.122-4.968-4.313-.146-.191-1.187-1.549-1.187-2.955 0-1.406.751-2.098 1.018-2.385.267-.287.584-.359.778-.359.194 0 .389.002.559.01.18.008.421-.067.659.493.244.575.833 1.994.906 2.138.073.144.122.311.024.502-.097.191-.146.311-.292.478-.146.167-.307.373-.438.501-.146.143-.298.299-.128.586.17.287.756 1.224 1.623 1.981 1.115.974 2.055 1.276 2.347 1.42.292.143.462.12.632-.072.17-.191.729-.832.923-1.119.194-.287.389-.239.656-.143.268.096 1.698.786 1.989.929.292.143.486.215.559.335.073.12.073.694-.171 1.369z"/>
             </svg>
-            <span id="cartCount">KERANJANG (0)</span>
+            <span id="cartCount">Hubungi</span>
           </button>
         </div>
       </div>
@@ -54,36 +54,25 @@
 
     <!-- Hero Banner -->
     <div class="hero-banner">
-      <!-- Background Meja Dapur & Pencahayaan Hangat -->
       <div class="hero-bg-overlay"></div>
 
       <div class="hero-container">
         <!-- Kolom Kiri: Maskot, Logo Utama & Tagline -->
         <div class="hero-left">
           <div class="hero-logo-group">
-            <!-- Ilustrasi SVG Maskot Ibu Koki -->
             <svg class="hero-mascot-svg" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg">
-              <!-- Rambut Belakang -->
               <path d="M38 68 C25 85, 32 120, 48 125 L112 125 C128 120, 135 85, 122 68 Z" fill="#23374d"/>
-              <!-- Sanggul Atas -->
               <circle cx="80" cy="24" r="20" fill="#23374d"/>
               <path d="M62 28 Q80 20 98 28" stroke="#f06292" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <!-- Kepala & Wajah -->
               <circle cx="80" cy="60" r="30" fill="#fdd5b8" stroke="#23374d" stroke-width="3.5"/>
-              <!-- Poni Rambut -->
               <path d="M50 56 C52 32, 108 32, 110 56 C98 44, 86 44, 80 52 C74 44, 62 44, 50 56 Z" fill="#23374d"/>
-              <!-- Mata Tersenyum -->
               <path d="M64 58 Q69 52 74 58" stroke="#23374d" stroke-width="3" fill="none" stroke-linecap="round"/>
               <path d="M86 58 Q91 52 96 58" stroke="#23374d" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <!-- Pipi Merona -->
               <circle cx="62" cy="66" r="4.5" fill="#f48fb1" opacity="0.7"/>
               <circle cx="98" cy="66" r="4.5" fill="#f48fb1" opacity="0.7"/>
-              <!-- Senyum -->
               <path d="M73 68 Q80 76 87 68 Z" fill="#e57373" stroke="#23374d" stroke-width="2"/>
-              <!-- Badan & Celemek Biru -->
               <path d="M40 145 C40 105, 55 92, 80 92 C105 92, 120 105, 120 145 Z" fill="#f06292" stroke="#23374d" stroke-width="3.5"/>
               <path d="M54 96 L106 96 L112 145 L48 145 Z" fill="#4aa3ba" stroke="#23374d" stroke-width="3.5"/>
-              <!-- Mangkuk Makanan -->
               <path d="M52 126 C52 148, 108 148, 108 126 Z" fill="#ffffff" stroke="#23374d" stroke-width="3.5"/>
               <path d="M55 126 C62 114, 98 114, 105 126 Z" fill="#f2994a" stroke="#23374d" stroke-width="2.5"/>
               <circle cx="72" cy="120" r="5" fill="#66bb6a"/>
@@ -108,20 +97,14 @@
         <!-- Kolom Kanan: Slider Gambar Produk Google Drive (Fade-In White) -->
         <div class="hero-right">
           <div class="hero-slider-stage">
-            <!-- Overlay Putih untuk efek transisi Fade-In White -->
             <div id="whiteFadeOverlay" class="white-fade-overlay"></div>
-
-            <!-- Kartu-kartu Produk dari Google Drive dirender lewat JS -->
             <div id="heroProductCards" class="hero-cards-track"></div>
-
-            <!-- Indikator Titik Slider -->
             <div id="sliderDots" class="slider-dots"></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Garis Bawah Oranye Lembut -->
     <div class="hero-bottom-bar"></div>
   </header>
 
@@ -131,14 +114,14 @@
     <!-- ================= HALAMAN 1: KATALOG MENU ================= -->
     <div id="page-katalog" class="page active">
       <h2>Katalog Menu Makanan</h2>
-      <div id="loading">Memuat produk...</div>
+      <div id="loading">Memuat produk dari Google Sheet...</div>
       <div id="productGrid" class="product-grid"></div>
     </div>
 
     <!-- ================= HALAMAN 2: FORM PEMESANAN ================= -->
     <div id="page-pemesanan" class="page">
       <h2>Form Pemesanan</h2>
-      
+
       <!-- Ringkasan Produk Yang Dipilih -->
       <div id="selectedProductBox" class="selected-product-box"></div>
 
