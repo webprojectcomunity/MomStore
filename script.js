@@ -1,8 +1,14 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMaKB9zAWbxHQnOwUJdhACpgaJyF38_hzN8UUhM0jUrvtyQThvBmYF05ZlqH8lbmd1/exec";
 const ADMIN_WA = "6282174407973";
 
-let productsDataStore = {}; // Menampung data produk berdasarkan id_produk
+let productsDataStore = {};
+let allProductsList = [];
 let currentSelectedProduct = null;
+
+// Variabel untuk Slider Hero (Fade In White)
+let sliderPages = [];
+let currentSlideIndex = 0;
+let sliderInterval = null;
 
 // Helper memformat harga Rupiah
 function formatRupiah(rawHarga) {
@@ -12,22 +18,128 @@ function formatRupiah(rawHarga) {
   return "Rp " + Number(cleanNumber).toLocaleString('id-ID');
 }
 
-// Load Produk dari Apps Script / Spreadsheet
+// ================= SLIDER HERO DENGAN EFEK FADE IN WHITE =================
+function initHeroSlider(products) {
+  const trackEl = document.getElementById("heroProductCards");
+  const dotsEl = document.getElementById("sliderDots");
+  if (!trackEl || products.length === 0) return;
+
+  // Bagi daftar produk menjadi grup berisi 4 produk per slide
+  const perSlide = 4;
+  sliderPages = [];
+  for (let i = 0; i < products.length; i += perSlide) {
+    sliderPages.push(products.slice(i, i + perSlide));
+  }
+
+  // Render indikator titik
+  dotsEl.innerHTML = "";
+  sliderPages.forEach((_, idx) => {
+    const dot = document.createElement("span");
+    dot.className = "slider-dot" + (idx === 0 ? " active" : "");
+    dot.onclick = () => changeHeroSlide(idx);
+    dotsEl.appendChild(dot);
+  });
+
+  renderSlideContent(0);
+
+  // Otomatis berganti setiap 4 detik dengan efek fade-in white
+  if (sliderInterval) clearInterval(sliderInterval);
+  sliderInterval = setInterval(() => {
+    const nextIndex = (currentSlideIndex + 1) % sliderPages.length;
+    changeHeroSlide(nextIndex);
+  }, 4000);
+}
+
+function renderSlideContent(index) {
+  const trackEl = document.getElementById("heroProductCards");
+  const items = sliderPages[index] || [];
+
+  trackEl.innerHTML = items.map(item => `
+    <div class="food-tray-card" onclick="pilihProduk('${item.id_produk}')" title="Klik untuk pesan ${item.nama}">
+      <div class="tray-inner">
+        <div class="tray-label">
+          <span class="tray-brand-mini">MOM FROZZEN</span>
+          <span>${item.nama}</span>
+        </div>
+        <img class="tray-photo" src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/200x150?text=Menu'">
+      </div>
+    </div>
+  `).join("");
+
+  // Update status titik aktif
+  document.querySelectorAll(".slider-dot").forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === index);
+  });
+}
+
+function changeHeroSlide(targetIndex) {
+  if (targetIndex === currentSlideIndex || sliderPages.length <= 1) return;
+  const whiteOverlay = document.getElementById("whiteFadeOverlay");
+
+  // 1. Munculkan layar putih (Fade to White)
+  whiteOverlay.classList.add("fading");
+
+  // 2. Setelah layar memutih, ganti gambar produk Google Drive lalu hilangkan putihnya (Fade-In White)
+  setTimeout(() => {
+    currentSlideIndex = targetIndex;
+    renderSlideContent(currentSlideIndex);
+    whiteOverlay.classList.remove("fading");
+  }, 420);
+}
+
+// ================= KATALOG & PENCARIAN =================
+function renderProducts(list) {
+  const gridEl = document.getElementById("productGrid");
+  gridEl.innerHTML = "";
+
+  if (list.length === 0) {
+    gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#777;">Menu yang dicari tidak ditemukan.</p>`;
+    return;
+  }
+
+  list.forEach(item => {
+    productsDataStore[item.id_produk] = item;
+
+    const formattedPrice = formatRupiah(item.harga);
+    const card = document.createElement("div");
+    card.className = "product-card";
+    card.onclick = () => pilihProduk(item.id_produk);
+
+    card.innerHTML = `
+      <img src="${item.gambar || 'https://via.placeholder.com/150'}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/150'">
+      <div class="product-title">${item.nama}</div>
+      <div class="product-price">${formattedPrice}</div>
+      <div class="product-desc">${item.deskripsi || ''}</div>
+      <button class="btn-select">Pesan Sekarang</button>
+    `;
+    gridEl.appendChild(card);
+  });
+}
+
+function filterProduk() {
+  const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+  bukaKatalog();
+
+  const filtered = allProductsList.filter(item =>
+    item.nama.toLowerCase().includes(keyword) ||
+    (item.deskripsi && item.deskripsi.toLowerCase().includes(keyword))
+  );
+  renderProducts(filtered);
+}
+
+// Load Produk dari Apps Script / Spreadsheet (Link Gambar Google Drive)
 async function loadProducts() {
   const loadingEl = document.getElementById("loading");
-  const gridEl = document.getElementById("productGrid");
 
   try {
     const response = await fetch(`${SCRIPT_URL}?action=getProducts`);
     const result = await response.json();
     loadingEl.style.display = "none";
 
-    let productsList = [];
     if (result.success && result.data && result.data.length > 0) {
-      productsList = result.data;
+      allProductsList = result.data;
     } else {
-      // Fallback data langsung dari spreadsheet jika action=getProducts kosong
-      productsList = [
+      allProductsList = [
         { id_produk: "PRD-0001", nama: "Ayam geprek Cabe hijau", deskripsi: "Nikmati kelezatan otentik Ayam Penyet kami! Diracik dengan bumbu rempah pilihan.", harga: "Rp.20.000", gambar: "https://drive.google.com/thumbnail?id=18MssuYdM7HxTOQbx2x2IQ-UFr71dZ1zs&sz=w1000" },
         { id_produk: "PRD-0002", nama: "Mie goreng", deskripsi: "Nikmati kelezatan Mie Goreng Nusantara dengan perpaduan bumbu rempah otentik.", harga: "Rp.20.000", gambar: "https://drive.google.com/thumbnail?id=1coFeNL205zumr4P_jjwEUGGNllDAdfxY&sz=w1000" },
         { id_produk: "PRD-0003", nama: "Ayam Bakar", deskripsi: "Ayam Bakar: Bumbu Meresap, Sambalnya Bikin Mantap! Daging Empuk.", harga: "Rp.25.000", gambar: "https://drive.google.com/thumbnail?id=1ixmPLoJw7QJvZc3Qv-4IFvx8trH_MAIK&sz=w1000" },
@@ -43,25 +155,8 @@ async function loadProducts() {
       ];
     }
 
-    gridEl.innerHTML = "";
-    productsList.forEach(item => {
-      // Simpan data produk ke objek penyimpan berdasarkan id_produk
-      productsDataStore[item.id_produk] = item;
-
-      const formattedPrice = formatRupiah(item.harga);
-      const card = document.createElement("div");
-      card.className = "product-card";
-      card.onclick = () => pilihProduk(item.id_produk);
-
-      card.innerHTML = `
-        <img src="${item.gambar || 'https://via.placeholder.com/150'}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/150'">
-        <div class="product-title">${item.nama}</div>
-        <div class="product-price">${formattedPrice}</div>
-        <div class="product-desc">${item.deskripsi || ''}</div>
-        <button class="btn-select">Pesan Sekarang</button>
-      `;
-      gridEl.appendChild(card);
-    });
+    renderProducts(allProductsList);
+    initHeroSlider(allProductsList);
 
   } catch (error) {
     console.error(error);
@@ -75,8 +170,8 @@ function pilihProduk(idProduk) {
   if (!item) return;
 
   currentSelectedProduct = item;
+  document.getElementById("cartCount").innerText = "KERANJANG (1)";
 
-  // Render info produk terpilih di halaman form
   const formattedPrice = formatRupiah(item.harga);
   const boxEl = document.getElementById("selectedProductBox");
   boxEl.innerHTML = `
@@ -88,16 +183,13 @@ function pilihProduk(idProduk) {
     </div>
   `;
 
-  // Tampilkan Halaman Form Pemesanan & Sembunyikan Halaman Katalog
   document.getElementById("page-katalog").classList.remove("active");
   document.getElementById("page-pemesanan").classList.add("active");
 
-  // Scroll ke paling atas halaman
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById("katalog-section").scrollIntoView({ behavior: 'smooth' });
 }
 
 function bukaKatalog() {
-  // Sembunyikan Form Pemesanan & Tampilkan Katalog Menu
   document.getElementById("page-pemesanan").classList.remove("active");
   document.getElementById("page-katalog").classList.add("active");
 }
