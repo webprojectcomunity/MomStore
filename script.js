@@ -9,6 +9,7 @@ let currentSelectedProduct = null;
 let sliderPages = [];
 let currentSlideIndex = 0;
 let sliderInterval = null;
+let currentPerSlide = window.innerWidth <= 480 ? 2 : 4;
 
 // Helper memformat harga Rupiah
 function formatRupiah(rawHarga) {
@@ -18,20 +19,48 @@ function formatRupiah(rawHarga) {
   return "Rp " + Number(cleanNumber).toLocaleString('id-ID');
 }
 
+// Helper membuka WhatsApp secara kompatibel di browser bawaan ponsel & desktop
+function bukaLinkWhatsApp(pesan) {
+  const encodedPesan = encodeURIComponent(pesan);
+  const urlWaMe = `https://wa.me/${ADMIN_WA}?text=${encodedPesan}`;
+  const urlWaScheme = `whatsapp://send?phone=${ADMIN_WA}&text=${encodedPesan}`;
+
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    window.location.href = urlWaScheme;
+
+    setTimeout(() => {
+      if (!document.hidden) {
+        window.location.href = urlWaMe;
+      }
+    }, 1200);
+  } else {
+    window.open(urlWaMe, "_blank", "noopener,noreferrer");
+  }
+}
+
+// LANGSUNG ARAHKAN KE WHATSAPP ADMIN DARI TOMBOL HEADER
+function hubungiAdminWA(pesanCustom = "Halo Admin MOM FROZZEN, saya ingin bertanya/memesan menu.") {
+  bukaLinkWhatsApp(pesanCustom);
+}
+
 // ================= SLIDER HERO DENGAN EFEK FADE IN WHITE =================
 function initHeroSlider(products) {
   const trackEl = document.getElementById("heroProductCards");
   const dotsEl = document.getElementById("sliderDots");
   if (!trackEl || products.length === 0) return;
 
-  // Bagi daftar produk menjadi grup berisi 4 produk per slide
-  const perSlide = 4;
+  // Sesuaikan jumlah tray per slide: 2 untuk layar ponsel (371px), 4 untuk layar besar
+  const perSlide = window.innerWidth <= 480 ? 2 : 4;
+  currentPerSlide = perSlide;
+  currentSlideIndex = 0;
+
   sliderPages = [];
   for (let i = 0; i < products.length; i += perSlide) {
     sliderPages.push(products.slice(i, i + perSlide));
   }
 
-  // Render indikator titik
   dotsEl.innerHTML = "";
   sliderPages.forEach((_, idx) => {
     const dot = document.createElement("span");
@@ -42,13 +71,20 @@ function initHeroSlider(products) {
 
   renderSlideContent(0);
 
-  // Otomatis berganti setiap 4 detik dengan efek fade-in white
   if (sliderInterval) clearInterval(sliderInterval);
   sliderInterval = setInterval(() => {
     const nextIndex = (currentSlideIndex + 1) % sliderPages.length;
     changeHeroSlide(nextIndex);
   }, 4000);
 }
+
+// Re-inisialisasi slider jika ukuran layar berubah (rotasi ponsel / resize)
+window.addEventListener("resize", () => {
+  const newPerSlide = window.innerWidth <= 480 ? 2 : 4;
+  if (newPerSlide !== currentPerSlide && allProductsList.length > 0) {
+    initHeroSlider(allProductsList);
+  }
+});
 
 function renderSlideContent(index) {
   const trackEl = document.getElementById("heroProductCards");
@@ -66,7 +102,6 @@ function renderSlideContent(index) {
     </div>
   `).join("");
 
-  // Update status titik aktif
   document.querySelectorAll(".slider-dot").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === index);
   });
@@ -79,7 +114,7 @@ function changeHeroSlide(targetIndex) {
   // 1. Munculkan layar putih (Fade to White)
   whiteOverlay.classList.add("fading");
 
-  // 2. Setelah layar memutih, ganti gambar produk Google Drive lalu hilangkan putihnya (Fade-In White)
+  // 2. Setelah layar memutih, ganti gambar produk Google Drive lalu hilangkan putihnya
   setTimeout(() => {
     currentSlideIndex = targetIndex;
     renderSlideContent(currentSlideIndex);
@@ -93,7 +128,7 @@ function renderProducts(list) {
   gridEl.innerHTML = "";
 
   if (list.length === 0) {
-    gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#777;">Menu yang dicari tidak ditemukan.</p>`;
+    gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#777; font-size:13px;">Menu yang dicari tidak ditemukan.</p>`;
     return;
   }
 
@@ -170,7 +205,6 @@ function pilihProduk(idProduk) {
   if (!item) return;
 
   currentSelectedProduct = item;
-  document.getElementById("cartCount").innerText = "KERANJANG (1)";
 
   const formattedPrice = formatRupiah(item.harga);
   const boxEl = document.getElementById("selectedProductBox");
@@ -194,7 +228,7 @@ function bukaKatalog() {
   document.getElementById("page-katalog").classList.add("active");
 }
 
-// KIRIM PESANAN KE WHATSAPP
+// KIRIM PESANAN KE WHATSAPP (OPTIMAL UNTUK BROWSER BAWAAN PONSEL)
 function kirimKeWA() {
   const nama = document.getElementById("nama").value.trim();
   const jumlah = document.getElementById("jumlah").value;
@@ -213,19 +247,19 @@ function kirimKeWA() {
 
   const formattedPrice = formatRupiah(currentSelectedProduct.harga);
 
-  let pesan = `Halo Admin, saya ingin memesan produk berikut:\n\n`;
-  pesan += `*ID Produk:* ${currentSelectedProduct.id_produk}\n`;
-  pesan += `*Produk:* ${currentSelectedProduct.nama}\n`;
-  pesan += `*Harga Satuan:* ${formattedPrice}\n`;
-  pesan += `*Jumlah:* ${jumlah}\n\n`;
-  pesan += `*Data Pemesan:*\n`;
-  pesan += `• *Nama:* ${nama}\n`;
-  pesan += `• *Alamat:* ${alamat}\n`;
-  pesan += `• *Catatan:* ${catatan}\n\n`;
-  pesan += `Mohon diinfokan total pembayaran dan nomor rekeningnya. Terima kasih!`;
+  const pesan =
+    `Halo Admin, saya ingin memesan produk berikut:\n\n` +
+    `*ID Produk:* ${currentSelectedProduct.id_produk}\n` +
+    `*Produk:* ${currentSelectedProduct.nama}\n` +
+    `*Harga Satuan:* ${formattedPrice}\n` +
+    `*Jumlah:* ${jumlah}\n\n` +
+    `*Data Pemesan:*\n` +
+    `- *Nama:* ${nama}\n` +
+    `- *Alamat:* ${alamat}\n` +
+    `- *Catatan:* ${catatan}\n\n` +
+    `Mohon diinfokan total pembayaran dan nomor rekeningnya. Terima kasih!`;
 
-  const urlWA = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`;
-  window.open(urlWA, '_blank');
+  bukaLinkWhatsApp(pesan);
 }
 
 window.onload = loadProducts;
