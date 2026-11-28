@@ -53,6 +53,76 @@ function hubungiAdminWA(pesanCustom = "Halo Admin MOM FROZZEN, saya ingin bertan
   bukaLinkWhatsApp(pesanCustom);
 }
 
+// ================= POPUP PREVIEW GAMBAR & NARASI PRODUK =================
+function bukaPreviewGambar(idProduk) {
+  const item = productsDataStore[idProduk];
+  const modalEl = document.getElementById("imagePreviewModal");
+  const imgEl = document.getElementById("previewModalImg");
+  const titleEl = document.getElementById("previewModalTitle");
+  const priceEl = document.getElementById("previewModalPrice");
+  const metaEl = document.getElementById("previewModalMeta");
+  const descEl = document.getElementById("previewModalDesc");
+  const orderBtnEl = document.getElementById("previewModalOrderBtn");
+
+  if (!item || !modalEl || !imgEl) return;
+
+  const imgSrc = item.gambar || "https://via.placeholder.com/600";
+  imgEl.src = imgSrc;
+  imgEl.alt = item.nama || "Pratinjau Produk";
+  imgEl.onerror = function () {
+    this.src = "https://via.placeholder.com/600";
+  };
+
+  if (titleEl) {
+    titleEl.textContent = item.nama || "Produk";
+  }
+  if (priceEl) {
+    priceEl.textContent = formatRupiah(item.harga);
+  }
+  if (metaEl) {
+    metaEl.textContent = item.id_produk ? `Kode Produk: ${item.id_produk}` : "";
+  }
+  if (descEl) {
+    descEl.textContent = item.deskripsi || "Tidak ada deskripsi tambahan untuk produk ini.";
+  }
+  if (orderBtnEl) {
+    orderBtnEl.onclick = () => {
+      tutupPreviewGambar();
+      pilihProduk(item.id_produk);
+    };
+  }
+
+  modalEl.classList.add("active");
+  modalEl.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function tutupPreviewGambar(event) {
+  if (event && event.target && event.target.id !== "imagePreviewModal") {
+    return;
+  }
+  const modalEl = document.getElementById("imagePreviewModal");
+  const imgEl = document.getElementById("previewModalImg");
+
+  if (modalEl) {
+    modalEl.classList.remove("active");
+    modalEl.setAttribute("aria-hidden", "true");
+  }
+  if (imgEl) {
+    imgEl.src = "";
+  }
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    const modalEl = document.getElementById("imagePreviewModal");
+    if (modalEl && modalEl.classList.contains("active")) {
+      tutupPreviewGambar();
+    }
+  }
+});
+
 // ================= SLIDER HERO (FADE-IN WHITE DARI GOOGLE DRIVE) =================
 function initHeroSlider(products) {
   const trackEl = document.getElementById("heroProductCards");
@@ -184,7 +254,7 @@ function renderProducts(list, isEmptyCatalog = false) {
     card.onclick = () => pilihProduk(item.id_produk);
 
     card.innerHTML = `
-      <img src="${item.gambar || 'https://via.placeholder.com/150'}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/150'">
+      <img src="${item.gambar || 'https://via.placeholder.com/150'}" alt="${item.nama}" title="Klik untuk melihat gambar penuh & detail" onclick="event.stopPropagation(); bukaPreviewGambar('${item.id_produk}')" onerror="this.src='https://via.placeholder.com/150'">
       <div class="product-title">${item.nama}</div>
       <div class="product-price">${formattedPrice}</div>
       <div class="product-desc">${item.deskripsi || ""}</div>
