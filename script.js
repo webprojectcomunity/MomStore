@@ -5,11 +5,19 @@ let productsDataStore = {};
 let allProductsList = [];
 let currentSelectedProduct = null;
 
-// Variabel untuk Slider Hero (Fade In White)
+// Variabel Slider Hero (Fade-In White)
 let sliderPages = [];
 let currentSlideIndex = 0;
 let sliderInterval = null;
 let currentPerSlide = window.innerWidth <= 480 ? 2 : 4;
+
+// Variasi gradien warna label kemasan tray (seperti pada desain referensi)
+const trayThemes = [
+  "linear-gradient(180deg, #4e2c17 0%, #6b3e23 100%)",
+  "linear-gradient(180deg, #c96818 0%, #e0822d 100%)",
+  "linear-gradient(180deg, #d9a718 0%, #e8b923 100%)",
+  "linear-gradient(180deg, #8c2122 0%, #ad3233 100%)"
+];
 
 // Helper memformat harga Rupiah
 function formatRupiah(rawHarga) {
@@ -19,7 +27,7 @@ function formatRupiah(rawHarga) {
   return "Rp " + Number(cleanNumber).toLocaleString('id-ID');
 }
 
-// Helper membuka WhatsApp secara kompatibel di browser bawaan ponsel & desktop
+// Helper membuka WhatsApp (kompatibel di browser bawaan ponsel & desktop)
 function bukaLinkWhatsApp(pesan) {
   const encodedPesan = encodeURIComponent(pesan);
   const urlWaMe = `https://wa.me/${ADMIN_WA}?text=${encodedPesan}`;
@@ -40,18 +48,17 @@ function bukaLinkWhatsApp(pesan) {
   }
 }
 
-// LANGSUNG ARAHKAN KE WHATSAPP ADMIN DARI TOMBOL HEADER
+// Tombol "Hubungi" di header langsung mengarah ke WhatsApp admin
 function hubungiAdminWA(pesanCustom = "Halo Admin MOM FROZZEN, saya ingin bertanya/memesan menu.") {
   bukaLinkWhatsApp(pesanCustom);
 }
 
-// ================= SLIDER HERO DENGAN EFEK FADE IN WHITE =================
+// ================= SLIDER HERO (FADE-IN WHITE DARI GOOGLE DRIVE) =================
 function initHeroSlider(products) {
   const trackEl = document.getElementById("heroProductCards");
   const dotsEl = document.getElementById("sliderDots");
   if (!trackEl || products.length === 0) return;
 
-  // Sesuaikan jumlah tray per slide: 2 untuk layar ponsel (371px), 4 untuk layar besar
   const perSlide = window.innerWidth <= 480 ? 2 : 4;
   currentPerSlide = perSlide;
   currentSlideIndex = 0;
@@ -78,7 +85,6 @@ function initHeroSlider(products) {
   }, 4000);
 }
 
-// Re-inisialisasi slider jika ukuran layar berubah (rotasi ponsel / resize)
 window.addEventListener("resize", () => {
   const newPerSlide = window.innerWidth <= 480 ? 2 : 4;
   if (newPerSlide !== currentPerSlide && allProductsList.length > 0) {
@@ -90,17 +96,32 @@ function renderSlideContent(index) {
   const trackEl = document.getElementById("heroProductCards");
   const items = sliderPages[index] || [];
 
-  trackEl.innerHTML = items.map(item => `
-    <div class="food-tray-card" onclick="pilihProduk('${item.id_produk}')" title="Klik untuk pesan ${item.nama}">
-      <div class="tray-inner">
-        <div class="tray-label">
-          <span class="tray-brand-mini">MOM FROZZEN</span>
-          <span>${item.nama}</span>
+  trackEl.innerHTML = items.map((item, idx) => {
+    const bgStyle = trayThemes[idx % trayThemes.length];
+    return `
+      <div class="hero-tray-card" onclick="pilihProduk('${item.id_produk}')" title="Pesan ${item.nama}">
+        <div class="hero-tray-inner">
+          <div class="hero-tray-label" style="background: ${bgStyle};">
+            <div>
+              <span class="hero-tray-brand-pill">MOM <span>FROZZEN</span></span>
+              <h3 class="hero-tray-title">${item.nama}</h3>
+            </div>
+            <div class="hero-tray-footer">
+              <span class="hero-tray-halal">H</span>
+              <button
+                type="button"
+                class="hero-tray-buy-btn"
+                onclick="event.stopPropagation(); pilihProduk('${item.id_produk}')"
+              >+ Beli</button>
+            </div>
+          </div>
+          <div class="hero-tray-photo-wrap">
+            <img class="hero-tray-photo" src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/200x150?text=Menu'">
+          </div>
         </div>
-        <img class="tray-photo" src="${item.gambar}" alt="${item.nama}" onerror="this.src='https://via.placeholder.com/200x150?text=Menu'">
       </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 
   document.querySelectorAll(".slider-dot").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === index);
@@ -111,10 +132,8 @@ function changeHeroSlide(targetIndex) {
   if (targetIndex === currentSlideIndex || sliderPages.length <= 1) return;
   const whiteOverlay = document.getElementById("whiteFadeOverlay");
 
-  // 1. Munculkan layar putih (Fade to White)
   whiteOverlay.classList.add("fading");
 
-  // 2. Setelah layar memutih, ganti gambar produk Google Drive lalu hilangkan putihnya
   setTimeout(() => {
     currentSlideIndex = targetIndex;
     renderSlideContent(currentSlideIndex);
@@ -128,7 +147,7 @@ function renderProducts(list) {
   gridEl.innerHTML = "";
 
   if (list.length === 0) {
-    gridEl.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#777; font-size:13px;">Menu yang dicari tidak ditemukan.</p>`;
+    gridEl.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #6b7280; padding: 32px 0; font-size: 14px;">Menu yang dicari tidak ditemukan.</p>`;
     return;
   }
 
@@ -145,14 +164,15 @@ function renderProducts(list) {
       <div class="product-title">${item.nama}</div>
       <div class="product-price">${formattedPrice}</div>
       <div class="product-desc">${item.deskripsi || ''}</div>
-      <button class="btn-select">Pesan Sekarang</button>
+      <button type="button" class="btn-select">Pesan Sekarang</button>
     `;
     gridEl.appendChild(card);
   });
 }
 
 function filterProduk() {
-  const keyword = document.getElementById("searchInput").value.toLowerCase().trim();
+  const inputDesktop = document.getElementById("searchInput");
+  const keyword = (inputDesktop ? inputDesktop.value : "").toLowerCase().trim();
   bukaKatalog();
 
   const filtered = allProductsList.filter(item =>
@@ -162,7 +182,23 @@ function filterProduk() {
   renderProducts(filtered);
 }
 
-// Load Produk dari Apps Script / Spreadsheet (Link Gambar Google Drive)
+function filterProdukMobile() {
+  const inputMobile = document.getElementById("mobileSearchInput");
+  const keyword = (inputMobile ? inputMobile.value : "").toLowerCase().trim();
+  bukaKatalog();
+
+  const filtered = allProductsList.filter(item =>
+    item.nama.toLowerCase().includes(keyword) ||
+    (item.deskripsi && item.deskripsi.toLowerCase().includes(keyword))
+  );
+  renderProducts(filtered);
+}
+
+function scrollToProducts() {
+  document.getElementById("katalog-section").scrollIntoView({ behavior: "smooth" });
+}
+
+// Load Produk dari Apps Script / Spreadsheet (Fallback Google Drive)
 async function loadProducts() {
   const loadingEl = document.getElementById("loading");
 
@@ -199,7 +235,7 @@ async function loadProducts() {
   }
 }
 
-// LOGIKA PEMINDAHAN HALAMAN & PENANGANAN id_produk
+// ================= PEMINDAHAN HALAMAN & FORM PEMESANAN =================
 function pilihProduk(idProduk) {
   const item = productsDataStore[idProduk];
   if (!item) return;
@@ -220,7 +256,7 @@ function pilihProduk(idProduk) {
   document.getElementById("page-katalog").classList.remove("active");
   document.getElementById("page-pemesanan").classList.add("active");
 
-  document.getElementById("katalog-section").scrollIntoView({ behavior: 'smooth' });
+  document.getElementById("katalog-section").scrollIntoView({ behavior: "smooth" });
 }
 
 function bukaKatalog() {
@@ -228,7 +264,7 @@ function bukaKatalog() {
   document.getElementById("page-katalog").classList.add("active");
 }
 
-// KIRIM PESANAN KE WHATSAPP (OPTIMAL UNTUK BROWSER BAWAAN PONSEL)
+// KIRIM PESANAN KE WHATSAPP
 function kirimKeWA() {
   const nama = document.getElementById("nama").value.trim();
   const jumlah = document.getElementById("jumlah").value;
@@ -261,5 +297,10 @@ function kirimKeWA() {
 
   bukaLinkWhatsApp(pesan);
 }
+
+// Toggle Menu Mobile
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  document.getElementById("mobileMenu").classList.toggle("hidden");
+});
 
 window.onload = loadProducts;
